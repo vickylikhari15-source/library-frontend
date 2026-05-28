@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraryFlow | Membership Plans</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h1 class="display-4 fw-bold">Membership Plans</h1>
+            <p class="lead text-muted">Choose the perfect plan for your reading journey</p>
+        </div>
+
+        <div class="row g-4" id="membership-plans-detail"></div>
+
+        <!-- Comparison Table -->
+        <div class="mt-5" data-aos="fade-up">
+            <h3 class="text-center mb-4">Plan Comparison</h3>
+            <div class="table-responsive">
+                <table class="table table-bordered text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Features</th>
+                            <th>Basic</th>
+                            <th>Standard</th>
+                            <th>Premium</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Max Books Borrowed</td><td>3</td><td>5</td><td>10</td></tr>
+                        <tr><td>Borrowing Period</td><td>7 days</td><td>14 days</td><td>30 days</td></tr>
+                        <tr><td>Renew Online</td><td><i class="fas fa-times text-danger"></i></td><td><i class="fas fa-check text-success"></i></td><td><i class="fas fa-check text-success"></i></td></tr>
+                        <tr><td>Digital Library Access</td><td><i class="fas fa-times text-danger"></i></td><td><i class="fas fa-check text-success"></i></td><td><i class="fas fa-check text-success"></i></td></tr>
+                        <tr><td>Home Delivery</td><td><i class="fas fa-times text-danger"></i></td><td><i class="fas fa-times text-danger"></i></td><td><i class="fas fa-check text-success"></i></td></tr>
+                        <tr><td>Priority Support</td><td><i class="fas fa-times text-danger"></i></td><td><i class="fas fa-check text-success"></i></td><td><i class="fas fa-check text-success"></i></td></tr>
+                        <tr><td>No Late Fees</td><td><i class="fas fa-times text-danger"></i></td><td><i class="fas fa-times text-danger"></i></td><td><i class="fas fa-check text-success"></i></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="mt-5" data-aos="fade-up">
+            <h3 class="text-center mb-4">Frequently Asked Questions</h3>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            How do I upgrade my membership?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            You can upgrade your membership anytime from your account dashboard. The new benefits will be applied immediately.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            Can I cancel my membership?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes, you can cancel your membership at any time. No cancellation fees apply.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            Is there a family plan?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes, we offer family plans. Please contact our support team for more information.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/navbar.js"></script>
+    
+    <script>
+        const plans = [
+            {
+                name: 'Basic',
+                price: '$9.99',
+                period: '/month',
+                description: 'Perfect for occasional readers',
+                features: ['Borrow up to 3 books', '7 days borrowing period', 'Basic support', 'Access to physical library'],
+                color: '#10b981',
+                buttonText: 'Get Started'
+            },
+            {
+                name: 'Standard',
+                price: '$19.99',
+                period: '/month',
+                description: 'Most popular choice',
+                features: ['Borrow up to 5 books', '14 days borrowing period', 'Priority support', 'Access to digital library', 'Renew online'],
+                color: '#667eea',
+                popular: true,
+                buttonText: 'Choose Plan'
+            },
+            {
+                name: 'Premium',
+                price: '$29.99',
+                period: '/month',
+                description: 'Ultimate reading experience',
+                features: ['Borrow up to 10 books', '30 days borrowing period', '24/7 premium support', 'Full digital access', 'Home delivery', 'No late fees'],
+                color: '#f59e0b',
+                buttonText: 'Go Premium'
+            }
+        ];
+
+        function loadMembershipPlans() {
+            const container = document.getElementById('membership-plans-detail');
+            container.innerHTML = plans.map(plan => `
+                <div class="col-md-4">
+                    <div class="plan-card text-center p-4 rounded-3 h-100 shadow-sm ${plan.popular ? 'popular border-primary' : ''}" style="border-top: 4px solid ${plan.color}">
+                        ${plan.popular ? '<div class="popular-badge bg-primary text-white px-3 py-1 rounded-pill d-inline-block mb-3">Most Popular</div>' : ''}
+                        <h2 class="h3 mt-2">${plan.name}</h2>
+                        <div class="price mt-3">
+                            <span class="display-4 fw-bold">${plan.price}</span>
+                            <span class="text-muted">${plan.period}</span>
+                        </div>
+                        <p class="text-muted mt-2">${plan.description}</p>
+                        <ul class="list-unstyled mt-4 text-start">
+                            ${plan.features.map(f => `<li class="mb-2"><i class="fas fa-check text-success me-2"></i>${f}</li>`).join('')}
+                        </ul>
+                        <button class="btn btn-gradient w-100 mt-3" onclick="selectPlan('${plan.name}')">${plan.buttonText}</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectPlan(planName) {
+            showToast(`You selected the ${planName} plan. Please login to continue.`, 'info');
+            setTimeout(() => {
+                window.location.href = 'register.html';
+            }, 2000);
+        }
+
+        function showToast(message, type) {
+            const toastContainer = document.getElementById('toast-container') || (() => {
+                const div = document.createElement('div');
+                div.id = 'toast-container';
+                div.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:9999';
+                document.body.appendChild(div);
+                return div;
+            })();
+            
+            const toast = document.createElement('div');
+            toast.className = `alert alert-${type === 'success' ? 'success' : type === 'error' ? 'danger' : 'info'} alert-dismissible fade show`;
+            toast.innerHTML = `${message}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>`;
+            toastContainer.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadMembershipPlans();
+            AOS.init();
+        });
+    </script>
+</body>
+</html>

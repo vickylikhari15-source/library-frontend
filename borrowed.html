@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraryFlow | Borrowed Books</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <style>
+        .borrow-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        body.dark .borrow-card {
+            background: #1e293b;
+            color: #e2e8f0;
+        }
+        .borrow-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .status-borrowed {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .status-returned {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .status-overdue {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .fine-amount {
+            color: #ef4444;
+            font-weight: bold;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h1 class="display-4 fw-bold">Borrowed Books</h1>
+            <p class="lead text-muted">Track all your borrowed books and manage returns</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="d-flex justify-content-center gap-3 mb-5" data-aos="fade-up">
+            <button class="btn tab-btn active px-4 py-2" onclick="switchTab('current')">
+                <i class="fas fa-book me-2"></i>Currently Borrowed
+            </button>
+            <button class="btn btn-outline-secondary px-4 py-2" onclick="switchTab('history')">
+                <i class="fas fa-history me-2"></i>Borrowing History
+            </button>
+        </div>
+
+        <!-- Current Borrowings Section -->
+        <div id="current-section" data-aos="fade-up">
+            <div class="row" id="current-borrowings-list"></div>
+        </div>
+
+        <!-- History Section -->
+        <div id="history-section" style="display: none;" data-aos="fade-up">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Student Name</th>
+                            <th>Borrow Date</th>
+                            <th>Due Date</th>
+                            <th>Return Date</th>
+                            <th>Fine</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-list"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Return Confirmation Modal -->
+    <div class="modal fade" id="returnModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirm Return</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to return this book?</p>
+                    <div id="return-fine-info"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="confirm-return-btn">Confirm Return</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/navbar.js"></script>
+    
+    <script>
+        let currentReturnId = null;
+
+        function loadBorrowedData() {
+            const borrowed = JSON.parse(localStorage.getItem('library_borrowed') || '[]');
+            const current = borrowed.filter(b => b.status === 'Borrowed');
+            const history = borrowed.filter(b => b.status === 'Returned');
+            
+            displayCurrentBorrowings(current);
+            displayHistory(history);
+        }
+
+        function displayCurrentBorrowings(borrowings) {
+            const container = document.getElementById('current-borrowings-list');
+            
+            if (borrowings.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="fas fa-book-open fa-4x text-muted mb-3"></i>
+                        <p class="text-muted">No books currently borrowed</p>
+                        <a href="books.html" class="btn btn-gradient mt-3">Browse Books</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = borrowings.map(borrow => {
+                const dueDate = new Date(borrow.dueDate);
+                const today = new Date();
+                const isOverdue = dueDate < today;
+                const daysDiff = Math.ceil((dueDate - today) / (1000 * 60 * 60 * 24));
+                const fine = isOverdue ? Math.abs(daysDiff) * 1.0 : 0;
+                
+                return `
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="borrow-card">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="mb-0">${borrow.bookTitle}</h5>
+                                <span class="status-badge ${isOverdue ? 'status-overdue' : 'status-borrowed'}">
+                                    ${isOverdue ? 'Overdue' : 'Borrowed'}
+                                </span>
+                            </div>
+                            <p class="text-muted mb-2">
+                                <i class="fas fa-user me-2"></i>${borrow.studentName}
+                            </p>
+                            <p class="small mb-1">
+                                <i class="fas fa-calendar-alt me-2"></i>
+                                Borrowed: ${new Date(borrow.borrowDate).toLocaleDateString()}
+                            </p>
+                            <p class="small mb-2">
+                                <i class="fas fa-hourglass-half me-2"></i>
+                                Due: ${dueDate.toLocaleDateString()}
+                                ${isOverdue ? `<span class="text-danger ms-2">(Overdue by ${Math.abs(daysDiff)} days)</span>` : `<span class="text-success ms-2">(${daysDiff} days left)</span>`}
+                            </p>
+                            ${isOverdue ? `<p class="small mb-3"><i class="fas fa-dollar-sign me-2 text-danger"></i><span class="fine-amount">Fine: $${fine.toFixed(2)}</span></p>` : ''}
+                            <button class="btn btn-sm btn-gradient w-100" onclick="prepareReturn('${borrow.id}', ${fine})">
+                                <i class="fas fa-undo-alt me-2"></i>Return Book
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function displayHistory(history) {
+            const tbody = document.getElementById('history-list');
+            
+            if (history.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center py-5">No borrowing history</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = history.map(borrow => `
+                <tr>
+                    <td><strong>${borrow.bookTitle}</strong></td>
+                    <td>${borrow.studentName}</td>
+                    <td>${new Date(borrow.borrowDate).toLocaleDateString()}</td>
+                    <td>${new Date(borrow.dueDate).toLocaleDateString()}</td>
+                    <td>${borrow.returnDate ? new Date(borrow.returnDate).toLocaleDateString() : '-'}</td>
+                    <td class="${borrow.fine > 0 ? 'fine-amount' : ''}">${borrow.fine > 0 ? `$${borrow.fine.toFixed(2)}` : '-'}</td>
+                    <td><span class="status-badge status-returned">Returned</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function prepareReturn(borrowId, fine) {
+            currentReturnId = borrowId;
+            const fineInfo = document.getElementById('return-fine-info');
+            if (fine > 0) {
+                fineInfo.innerHTML = `<div class="alert alert-warning mt-3">⚠️ Late return fine: $${fine.toFixed(2)} will be applied.</div>`;
+            } else {
+                fineInfo.innerHTML = '';
+            }
+            const modal = new bootstrap.Modal(document.getElementById('returnModal'));
+            modal.show();
+        }
+
+        function returnBook() {
+            if (!currentReturnId) return;
+            
+            const borrowed = JSON.parse(localStorage.getItem('library_borrowed') || '[]');
+            const borrowIndex = borrowed.findIndex(b => b.id === currentReturnId);
+            
+            if (borrowIndex !== -1) {
+                const borrowRecord = borrowed[borrowIndex];
+                const dueDate = new Date(borrowRecord.dueDate);
+                const returnDate = new Date();
+                let fine = 0;
+                
+                if (returnDate > dueDate) {
+                    const daysOverdue = Math.ceil((returnDate - dueDate) / (1000 * 60 * 60 * 24));
+                    fine = daysOverdue * 1.0;
+                }
+                
+                borrowRecord.status = 'Returned';
+                borrowRecord.returnDate = returnDate.toISOString();
+                borrowRecord.fine = fine;
+                borrowed[borrowIndex] = borrowRecord;
+                localStorage.setItem('library_borrowed', JSON.stringify(borrowed));
+                
+                // Update book availability
+                const books = JSON.parse(localStorage.getItem('library_books') || '[]');
+                const bookIndex = books.findIndex(b => b.id === borrowRecord.bookId);
+                if (bookIndex !== -1) {
+                    books[bookIndex].availableCopies = (books[bookIndex].availableCopies || 1) + 1;
+                    books[bookIndex].available = true;
+                    localStorage.setItem('library_books', JSON.stringify(books));
+                }
+                
+                // Update student borrowed count
+                const students = JSON.parse(localStorage.getItem('library_students') || '[]');
+                const studentIndex = students.findIndex(s => s.id === borrowRecord.studentId);
+                if (studentIndex !== -1) {
+                    students[studentIndex].borrowedBooks = Math.max(0, (students[studentIndex].borrowedBooks || 1) - 1);
+                    if (fine > 0) {
+                        students[studentIndex].totalFines = (students[studentIndex].totalFines || 0) + fine;
+                    }
+                    localStorage.setItem('library_students', JSON.stringify(students));
+                }
+                
+                showToast(`Book returned successfully${fine > 0 ? ` Fine: $${fine.toFixed(2)}` : ''}`, 'success');
+                loadBorrowedData();
+            }
+            
+            const modal = bootstrap.Modal.getInstance(document.getElementById('returnModal'));
+            modal.hide();
+            currentReturnId = null;
+        }
+
+        function switchTab(tab) {
+            const currentSection = document.getElementById('current-section');
+            const historySection = document.getElementById('history-section');
+            const tabs = document.querySelectorAll('.tab-btn');
+            
+            tabs.forEach(btn => btn.classList.remove('active'));
+            
+            if (tab === 'current') {
+                currentSection.style.display = 'block';
+                historySection.style.display = 'none';
+                event.target.classList.add('active');
+            } else {
+                currentSection.style.display = 'none';
+                historySection.style.display = 'block';
+                event.target.classList.add('active');
+            }
+        }
+
+        function showToast(message, type) {
+            const container = document.getElementById('toast-container') || (() => {
+                const div = document.createElement('div');
+                div.id = 'toast-container';
+                div.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:9999';
+                document.body.appendChild(div);
+                return div;
+            })();
+            
+            const toast = document.createElement('div');
+            toast.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show`;
+            toast.innerHTML = `${message}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadBorrowedData();
+            AOS.init();
+            
+            document.getElementById('confirm-return-btn')?.addEventListener('click', returnBook);
+        });
+    </script>
+</body>
+</html>

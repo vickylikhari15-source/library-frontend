@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraryFlow | Add/Edit Book</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8" data-aos="fade-up">
+                <div class="card shadow-lg border-0">
+                    <div class="card-header bg-gradient text-white p-4">
+                        <h2 class="h4 mb-0" id="form-title">Add New Book</h2>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="book-form">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Book Title *</label>
+                                    <input type="text" id="book-title" class="form-control" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Author *</label>
+                                    <input type="text" id="book-author" class="form-control" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Category *</label>
+                                    <select id="book-category" class="form-select" required>
+                                        <option value="">Select Category</option>
+                                        <option>Fiction</option>
+                                        <option>Non-Fiction</option>
+                                        <option>Technology</option>
+                                        <option>Science</option>
+                                        <option>History</option>
+                                        <option>Biography</option>
+                                        <option>Business</option>
+                                        <option>Philosophy</option>
+                                        <option>Art</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">ISBN</label>
+                                    <input type="text" id="book-isbn" class="form-control">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Publication Year</label>
+                                    <input type="number" id="book-year" class="form-control" placeholder="2024">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Publisher</label>
+                                    <input type="text" id="book-publisher" class="form-control">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Pages</label>
+                                    <input type="number" id="book-pages" class="form-control">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Language</label>
+                                    <input type="text" id="book-language" class="form-control" value="English">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Number of Copies</label>
+                                    <input type="number" id="book-copies" class="form-control" value="1" min="1">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Shelf Location</label>
+                                    <input type="text" id="book-location" class="form-control" placeholder="Section A-1">
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Cover Image URL</label>
+                                    <input type="url" id="book-cover" class="form-control" placeholder="https://...">
+                                    <small class="text-muted">Leave empty for default cover</small>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Description</label>
+                                    <textarea id="book-description" class="form-control" rows="4"></textarea>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 mt-4">
+                                <button type="submit" class="btn btn-gradient px-4">Save Book</button>
+                                <button type="button" id="reset-form" class="btn btn-secondary px-4">Reset</button>
+                                <a href="books.html" class="btn btn-outline-secondary">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/navbar.js"></script>
+    
+    <script>
+        let editBookId = null;
+        
+        function initBookForm() {
+            const urlParams = new URLSearchParams(window.location.search);
+            editBookId = urlParams.get('id');
+            
+            if (editBookId) {
+                document.getElementById('form-title').textContent = 'Edit Book';
+                loadBookForEdit();
+            }
+        }
+        
+        function loadBookForEdit() {
+            const books = JSON.parse(localStorage.getItem('library_books') || '[]');
+            const book = books.find(b => b.id === editBookId);
+            
+            if (book) {
+                document.getElementById('book-title').value = book.title;
+                document.getElementById('book-author').value = book.author;
+                document.getElementById('book-category').value = book.category;
+                document.getElementById('book-isbn').value = book.isbn || '';
+                document.getElementById('book-year').value = book.publicationYear || '';
+                document.getElementById('book-publisher').value = book.publisher || '';
+                document.getElementById('book-pages').value = book.pages || '';
+                document.getElementById('book-language').value = book.language || 'English';
+                document.getElementById('book-copies').value = book.copies || 1;
+                document.getElementById('book-location').value = book.location || '';
+                document.getElementById('book-cover').value = book.cover || '';
+                document.getElementById('book-description').value = book.description || '';
+            }
+        }
+        
+        function saveBook() {
+            const bookData = {
+                title: document.getElementById('book-title').value,
+                author: document.getElementById('book-author').value,
+                category: document.getElementById('book-category').value,
+                isbn: document.getElementById('book-isbn').value,
+                publicationYear: parseInt(document.getElementById('book-year').value) || new Date().getFullYear(),
+                publisher: document.getElementById('book-publisher').value,
+                pages: parseInt(document.getElementById('book-pages').value) || 0,
+                language: document.getElementById('book-language').value,
+                copies: parseInt(document.getElementById('book-copies').value) || 1,
+                availableCopies: parseInt(document.getElementById('book-copies').value) || 1,
+                location: document.getElementById('book-location').value,
+                cover: document.getElementById('book-cover').value || 'https://via.placeholder.com/300x250?text=Book+Cover',
+                description: document.getElementById('book-description').value,
+                rating: 0,
+                available: true
+            };
+            
+            let books = JSON.parse(localStorage.getItem('library_books') || '[]');
+            
+            if (editBookId) {
+                // Update existing book
+                const index = books.findIndex(b => b.id === editBookId);
+                if (index !== -1) {
+                    bookData.id = editBookId;
+                    bookData.rating = books[index].rating;
+                    books[index] = { ...books[index], ...bookData };
+                    showToast('Book updated successfully!', 'success');
+                }
+            } else {
+                // Add new book
+                const newId = `BK${String(books.length + 1).padStart(3, '0')}`;
+                bookData.id = newId;
+                books.push(bookData);
+                showToast('Book added successfully!', 'success');
+            }
+            
+            localStorage.setItem('library_books', JSON.stringify(books));
+            
+            setTimeout(() => {
+                window.location.href = 'books.html';
+            }, 1000);
+        }
+        
+        function showToast(message, type) {
+            const container = document.getElementById('toast-container') || (() => {
+                const div = document.createElement('div');
+                div.id = 'toast-container';
+                div.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:9999';
+                document.body.appendChild(div);
+                return div;
+            })();
+            
+            const toast = document.createElement('div');
+            toast.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show`;
+            toast.innerHTML = `${message}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            initBookForm();
+            AOS.init();
+            
+            document.getElementById('book-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                saveBook();
+            });
+            
+            document.getElementById('reset-form')?.addEventListener('click', () => {
+                document.getElementById('book-form').reset();
+                if (editBookId) loadBookForEdit();
+            });
+        });
+    </script>
+</body>
+</html>

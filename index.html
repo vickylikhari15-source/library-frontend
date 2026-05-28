@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="LibraryFlow - Professional Library Management System with Advanced Features">
+    <meta name="keywords" content="library, books, students, management, dashboard, analytics">
+    <meta name="author" content="LibraryFlow">
+    <title>LibraryFlow | Premium Library Management System</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Swiper Slider -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <style>
+        /* ========== GLOBAL VARIABLES ========== */
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #764ba2;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+            --gradient-start: #667eea;
+            --gradient-end: #764ba2;
+            --transition-fast: 0.3s ease;
+            --transition-medium: 0.5s ease;
+            --transition-slow: 0.8s ease;
+            --shadow-sm: 0 2px 10px rgba(0,0,0,0.1);
+            --shadow-md: 0 5px 20px rgba(0,0,0,0.15);
+            --shadow-lg: 0 15px 40px rgba(0,0,0,0.2);
+            --shadow-xl: 0 25px 50px rgba(0,0,0,0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            transition: background 0.3s ease, color 0.3s ease;
+            position: relative;
+        }
+
+        body.dark {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: #e2e8f0;
+        }
+
+        /* ========== CUSTOM SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 12px;
+            height: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+        }
+
+        /* ========== PREMIUM NAVBAR ========== */
+        .premium-navbar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-lg);
+            padding: 1rem 0;
+            transition: all var(--transition-medium);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        body.dark .premium-navbar {
+            background: rgba(15, 23, 42, 0.98);
+        }
+
+        .premium-navbar.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(255, 255, 255, 1);
+            box-shadow: var(--shadow-xl);
+        }
+
+        body.dark .premium-navbar.scrolled {
+            background: rgba(15, 23, 42, 1);
+        }
+
+        .navbar-brand-premium {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            transition: transform var(--transition-fast);
+            display: inline-block;
+        }
+
+        .navbar-brand-premium:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-link-premium {
+            font-weight: 600;
+            margin: 0 0.25rem;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            transition: all var(--transition-fast);
+            position: relative;
+            color: #4b5563;
+        }
+
+        body.dark .nav-link-premium {
+            color: #cbd5e1;
+        }
+
+        .nav-link-premium:hover {
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link-premium.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white !important;
+        }
+
+        /* Dropdown Premium */
+        .dropdown-premium {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+            padding: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        body.dark .dropdown-premium {
+            background: rgba(30, 41, 59, 0.98);
+        }
+
+        .dropdown-item-premium {
+            border-radius: 10px;
+            padding: 0.7rem 1.2rem;
+            transition: all var(--transition-fast);
+            font-weight: 500;
+        }
+
+        .dropdown-item-premium:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* ========== HERO SECTION WITH 3D ========== */
+        .hero-3d {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            margin-top: 0;
+        }
+
+        .hero-3d::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            animation: waveMove 10s ease-in-out infinite;
+        }
+
+        @keyframes waveMove {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-50px); }
+        }
+
+        /* 3D Floating Card */
+        .floating-card-3d {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all var(--transition-medium);
+            transform-style: preserve-3d;
+            animation: float3d 6s ease-in-out infinite;
+            box-shadow: var(--shadow-xl);
+        }
+
+        @keyframes float3d {
+            0%, 100% { transform: translateY(0) rotateX(0deg); }
+            50% { transform: translateY(-20px) rotateX(5deg); }
+        }
+
+        .floating-card-3d:hover {
+            transform: translateY(-10px) rotateX(10deg) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ========== PREMIUM STAT CARDS ========== */
+        .stat-card-premium {
+            background: white;
+            border-radius: 25px;
+            padding: 1.8rem;
+            transition: all var(--transition-medium);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        body.dark .stat-card-premium {
+            background: #1e293b;
+        }
+
+        .stat-card-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.2), transparent);
+            transition: left var(--transition-medium);
+        }
+
+        .stat-card-premium:hover::before {
+            left: 100%;
+        }
+
+        .stat-card-premium:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .stat-icon-premium {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary);
+            transition: all var(--transition-fast);
+        }
+
+        .stat-card-premium:hover .stat-icon-premium {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* ========== BOOK CARDS WITH 3D FLIP ========== */
+        .book-card-3d {
+            perspective: 1500px;
+            cursor: pointer;
+            height: 350px;
+        }
+
+        .book-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            border-radius: 20px;
+        }
+
+        .book-card-3d:hover .book-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .book-card-front, .book-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .book-card-front {
+            background: white;
+        }
+
+        body.dark .book-card-front {
+            background: #1e293b;
+        }
+
+        .book-card-back {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            transform: rotateY(180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        /* ========== TESTIMONIAL CARDS ========== */
+        .testimonial-card {
+            background: white;
+            border-radius: 25px;
+            padding: 2rem;
+            transition: all var(--transition-medium);
+            box-shadow: var(--shadow-md);
+        }
+
+        body.dark .testimonial-card {
+            background: #1e293b;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .testimonial-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+
+        /* ========== PRICING CARDS ========== */
+        .pricing-card {
+            background: white;
+            border-radius: 30px;
+            padding: 2rem;
+            transition: all var(--transition-medium);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark .pricing-card {
+            background: #1e293b;
+        }
+
+        .pricing-card.popular {
+            transform: scale(1.05);
+            border: 2px solid var(--primary);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* ========== NEWSLETTER SECTION ========== */
+        .newsletter-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 30px;
+            padding: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ========== FOOTER ========== */
+        .footer-premium {
+            background: #1f2937;
+            color: #e5e7eb;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        body.dark .footer-premium {
+            background: #0f172a;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #e5e7eb;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            margin-right: 10px;
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: white;
+                padding: 1rem;
+                border-radius: 20px;
+                margin-top: 1rem;
+            }
+            
+            body.dark .navbar-collapse {
+                background: #1e293b;
+            }
+            
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+            
+            .hero-3d h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            
+            .newsletter-section {
+                padding: 2rem;
+            }
+            
+            .floating-card-3d {
+                padding: 1.5rem;
+            }
+        }
+
+        /* ========== ANIMATION CLASSES ========== */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-slide-left {
+            animation: slideInLeft 0.8s ease forwards;
+        }
+
+        .animate-slide-right {
+            animation: slideInRight 0.8s ease forwards;
+        }
+
+        .animate-zoom {
+            animation: zoomIn 0.6s ease forwards;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease;
+        }
+
+        body.dark .loading-spinner {
+            background: #0f172a;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(102, 126, 234, 0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-fast);
+            z-index: 999;
+            box-shadow: var(--shadow-md);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Premium Navbar -->
+    <nav class="premium-navbar" id="mainNavbar">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <a class="navbar-brand-premium" href="index.html">
+                    <i class="fas fa-book-open me-2"></i>LibraryFlow
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="d-none d-lg-flex align-items-center gap-2">
+                    <a href="index.html" class="nav-link-premium active">Home</a>
+                    <div class="dropdown">
+                        <a class="nav-link-premium dropdown-toggle" href="#" data-bs-toggle="dropdown">Library</a>
+                        <ul class="dropdown-menu dropdown-premium">
+                            <li><a class="dropdown-item-premium" href="books.html"><i class="fas fa-book me-2"></i>All Books</a></li>
+                            <li><a class="dropdown-item-premium" href="categories.html"><i class="fas fa-tags me-2"></i>Categories</a></li>
+                            <li><a class="dropdown-item-premium" href="authors.html"><i class="fas fa-users me-2"></i>Authors</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item-premium" href="borrowed.html"><i class="fas fa-hand-holding me-2"></i>Borrowed Books</a></li>
+                        </ul>
+                    </div>
+                    <a href="students.html" class="nav-link-premium">Students</a>
+                    <a href="dashboard.html" class="nav-link-premium">Dashboard</a>
+                    <a href="membership.html" class="nav-link-premium">Membership</a>
+                    <a href="about.html" class="nav-link-premium">About</a>
+                    <a href="contact.html" class="nav-link-premium">Contact</a>
+                    <a href="faq.html" class="nav-link-premium">FAQ</a>
+                    <button id="themeToggle" class="btn btn-link nav-link-premium">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <a href="login.html" class="btn-gradient ms-2">Login</a>
+                </div>
+                
+                <!-- Mobile Toggle -->
+                <button class="btn btn-link d-lg-none" id="mobileMenuToggle">
+                    <i class="fas fa-bars fa-2x"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Sidebar -->
+    <div class="mobile-sidebar" id="mobileSidebar">
+        <div class="mobile-sidebar-header">
+            <h4>LibraryFlow</h4>
+            <button class="btn btn-link" id="closeMobileMenu">&times;</button>
+        </div>
+        <div class="mobile-sidebar-body">
+            <a href="index.html">Home</a>
+            <a href="books.html">Books</a>
+            <a href="students.html">Students</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="membership.html">Membership</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="faq.html">FAQ</a>
+            <a href="login.html" class="btn-gradient w-100 text-center mt-3">Login</a>
+        </div>
+    </div>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <style>
+        .mobile-sidebar {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 350px;
+            height: 100vh;
+            background: white;
+            z-index: 2000;
+            transition: right 0.3s ease;
+            box-shadow: var(--shadow-xl);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        body.dark .mobile-sidebar {
+            background: #1e293b;
+        }
+        
+        .mobile-sidebar.open {
+            right: 0;
+        }
+        
+        .mobile-sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .mobile-sidebar-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .mobile-sidebar-body a {
+            color: #4b5563;
+            text-decoration: none;
+            padding: 0.75rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        body.dark .mobile-sidebar-body a {
+            color: #cbd5e1;
+        }
+        
+        .mobile-sidebar-body a:hover {
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary);
+        }
+        
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            display: none;
+        }
+        
+        .mobile-overlay.active {
+            display: block;
+        }
+    </style>
+
+    <!-- Hero Section with 3D Animation -->
+    <section class="hero-3d">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-7 text-white" data-aos="fade-right">
+                    <h1 class="display-2 fw-bold mb-4 animate__animated animate__fadeInUp">
+                        Welcome to <span class="text-warning">LibraryFlow</span>
+                    </h1>
+                    <p class="lead mb-4 animate__animated animate__fadeInUp animate__delay-1s">
+                        The Ultimate Smart Library Management Solution. Manage Students, Books, Borrowing, and Analytics all in one powerful platform.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap animate__animated animate__fadeInUp animate__delay-2s">
+                        <a href="students.html" class="btn-gradient-3d btn-lg">Get Started</a>
+                        <a href="books.html" class="btn btn-outline-light btn-lg">Explore Books</a>
+                    </div>
+                    
+                    <!-- Stats Row -->
+                    <div class="row mt-5 g-3">
+                        <div class="col-4">
+                            <div class="stat-mini">
+                                <h3 class="display-6 fw-bold" id="heroStudents">0</h3>
+                                <p>Active Students</p>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-mini">
+                                <h3 class="display-6 fw-bold" id="heroBooks">0</h3>
+                                <p>Total Books</p>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-mini">
+                                <h3 class="display-6 fw-bold" id="heroBorrowed">0</h3>
+                                <p>Books Borrowed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5" data-aos="fade-left" data-aos-delay="200">
+                    <div class="floating-card-3d">
+                        <i class="fas fa-book-open fa-4x mb-3" style="color: var(--primary)"></i>
+                        <h3 class="h2">Digital Library</h3>
+                        <p class="text-muted">Access thousands of books online</p>
+                        <div class="mt-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <p class="mt-2">Rated 4.9/5 by 5000+ users</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section with 3D Cards -->
+    <section class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-4 fw-bold">Platform Statistics</h2>
+            <p class="lead text-muted">Real-time insights into our library ecosystem</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3" data-aos="zoom-in" data-aos-delay="0">
+                <div class="stat-card-premium text-center">
+                    <div class="stat-icon-premium mx-auto mb-3">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="stat-number" id="statTotalStudents">0</h3>
+                    <p class="text-muted mb-0">Total Students</p>
+                    <small class="text-success"><i class="fas fa-arrow-up"></i> +12% this month</small>
+                </div>
+            </div>
+            <div class="col-md-3" data-aos="zoom-in" data-aos-delay="100">
+                <div class="stat-card-premium text-center">
+                    <div class="stat-icon-premium mx-auto mb-3">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="stat-number" id="statTotalBooks">0</h3>
+                    <p class="text-muted mb-0">Total Books</p>
+                    <small class="text-success"><i class="fas fa-arrow-up"></i> +8% this month</small>
+                </div>
+            </div>
+            <div class="col-md-3" data-aos="zoom-in" data-aos-delay="200">
+                <div class="stat-card-premium text-center">
+                    <div class="stat-icon-premium mx-auto mb-3">
+                        <i class="fas fa-hand-holding"></i>
+                    </div>
+                    <h3 class="stat-number" id="statBorrowedBooks">0</h3>
+                    <p class="text-muted mb-0">Borrowed Books</p>
+                    <small class="text-warning"><i class="fas fa-chart-line"></i> Currently active</small>
+                </div>
+            </div>
+            <div class="col-md-3" data-aos="zoom-in" data-aos-delay="300">
+                <div class="stat-card-premium text-center">
+                    <div class="stat-icon-premium mx-auto mb-3">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h3 class="stat-number" id="statActiveMembers">0</h3>
+                    <p class="text-muted mb-0">Active Memberships</p>
+                    <small class="text-success"><i class="fas fa-arrow-up"></i> +5% this week</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8" data-aos="fade-up">
+                <div class="search-container">
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text bg-white border-end-0">
+                            <i class="fas fa-search text-primary"></i>
+                        </span>
+                        <input type="text" id="globalSearchInput" class="form-control border-start-0" placeholder="Search for books, students, authors...">
+                        <button class="btn btn-primary" id="searchButton">
+                            <i class="fas fa-search me-2"></i>Search
+                        </button>
+                    </div>
+                    <div id="liveSearchResults" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .search-container {
+            position: relative;
+        }
+        
+        .search-results-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
+
+    <!-- Featured Books Section with 3D Flip Cards -->
+    <section class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-4 fw-bold">Featured Books</h2>
+            <p class="lead text-muted">Discover our most popular and recommended reads</p>
+        </div>
+        <div class="row g-4" id="featuredBooksGrid"></div>
+        <div class="text-center mt-5" data-aos="fade-up">
+            <a href="books.html" class="btn-gradient-3d btn-lg">View All Books <i class="fas fa-arrow-right ms-2"></i></a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-4 fw-bold">Browse Categories</h2>
+            <p class="lead text-muted">Find books by your favorite genres</p>
+        </div>
+        <div class="row g-4" id="categoriesGrid"></div>
+    </section>
+
+    <!-- Membership Plans Section -->
+    <section class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-4 fw-bold">Membership Plans</h2>
+            <p class="lead text-muted">Choose the perfect plan for your needs</p>
+        </div>
+        <div class="row g-4" id="pricingGrid"></div>
+    </section>
+
+    <!-- Testimonials Section with Swiper -->
+    <section class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-4 fw-bold">What Our Users Say</h2>
+            <p class="lead text-muted">Trusted by thousands of students and educators</p>
+        </div>
+        <div class="swiper testimonials-swiper">
+            <div class="swiper-wrapper" id="testimonialsContainer"></div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="container py-5">
+        <div class="newsletter-section" data-aos="zoom-in">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center text-white">
+                    <h2 class="display-5 fw-bold mb-3">Subscribe to Our Newsletter</h2>
+                    <p class="lead mb-4">Get the latest updates on new books, events, and exclusive offers</p>
+                    <div class="input-group input-group-lg">
+                        <input type="email" class="form-control" placeholder="Enter your email address" id="newsletterEmail">
+                        <button class="btn btn-light" id="subscribeBtn">
+                            <i class="fas fa-paper-plane me-2"></i>Subscribe
+                        </button>
+                    </div>
+                    <p class="mt-3 small">No spam, unsubscribe anytime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-book-open fa-2x me-2" style="color: var(--primary)"></i>
+                        <h3 class="h3 mb-0">LibraryFlow</h3>
+                    </div>
+                    <p>Smart Library Management System for modern educational institutions. Empowering knowledge through innovative technology.</p>
+                    <div class="mt-3">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="books.html">Books</a></li>
+                        <li><a href="students.html">Students</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="membership.html">Membership</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2">
+                    <h5 class="mb-3">Resources</h5>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="mb-3">Contact Info</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Library Street, Knowledge City</li>
+                        <li><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope me-2"></i> support@libraryflow.com</li>
+                        <li><i class="fas fa-clock me-2"></i> Mon-Fri: 9:00 AM - 6:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 LibraryFlow. All rights reserved. | Designed with <i class="fas fa-heart text-danger"></i> for library lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <style>
+        .btn-gradient-3d {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-gradient-3d:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+        
+        .stat-mini {
+            text-align: center;
+        }
+        
+        .stat-mini h3 {
+            font-weight: 800;
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+            easing: 'ease-in-out'
+        });
+
+        // Hide loading spinner
+        window.addEventListener('load', () => {
+            const spinner = document.getElementById('loadingSpinner');
+            if (spinner) {
+                spinner.style.opacity = '0';
+                setTimeout(() => {
+                    spinner.style.display = 'none';
+                }, 500);
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileMenuToggle');
+        const mobileSidebar = document.getElementById('mobileSidebar');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+
+        function toggleMobileMenu() {
+            mobileSidebar.classList.toggle('open');
+            mobileOverlay.classList.toggle('active');
+            document.body.style.overflow = mobileSidebar.classList.contains('open') ? 'hidden' : '';
+        }
+
+        mobileToggle?.addEventListener('click', toggleMobileMenu);
+        closeMobileMenu?.addEventListener('click', toggleMobileMenu);
+        mobileOverlay?.addEventListener('click', toggleMobileMenu);
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('mainNavbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        backToTop?.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        let isDark = localStorage.getItem('theme') === 'dark';
+
+        function applyTheme() {
+            if (isDark) {
+                document.body.classList.add('dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                document.body.classList.remove('dark');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        }
+
+        themeToggle?.addEventListener('click', () => {
+            isDark = !isDark;
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            applyTheme();
+        });
+        applyTheme();
+
+        // Initialize Sample Data
+        function initSampleData() {
+            if (!localStorage.getItem('library_students')) {
+                const students = [
+                    { id: 'STU001', name: 'John Doe', email: 'john@example.com', phone: '+1 555-123-4567', course: 'Computer Science', department: 'Engineering', profileImage: 'https://randomuser.me/api/portraits/men/1.jpg', membershipType: 'Premium', joiningDate: '2024-01-15', status: 'Active', borrowedBooks: 2, totalFines: 0 },
+                    { id: 'STU002', name: 'Jane Smith', email: 'jane@example.com', phone: '+1 555-234-5678', course: 'Business Administration', department: 'Management', profileImage: 'https://randomuser.me/api/portraits/women/2.jpg', membershipType: 'Standard', joiningDate: '2024-02-20', status: 'Active', borrowedBooks: 1, totalFines: 0 },
+                    { id: 'STU003', name: 'Robert Johnson', email: 'robert@example.com', phone: '+1 555-345-6789', course: 'Medicine', department: 'Health Sciences', profileImage: 'https://randomuser.me/api/portraits/men/3.jpg', membershipType: 'Premium', joiningDate: '2024-03-10', status: 'Active', borrowedBooks: 3, totalFines: 5.00 },
+                    { id: 'STU004', name: 'Sarah Wilson', email: 'sarah@example.com', phone: '+1 555-456-7890', course: 'Law', department: 'Legal Studies', profileImage: 'https://randomuser.me/api/portraits/women/4.jpg', membershipType: 'Basic', joiningDate: '2024-01-05', status: 'Active', borrowedBooks: 0, totalFines: 0 },
+                    { id: 'STU005', name: 'Michael Brown', email: 'michael@example.com', phone: '+1 555-567-8901', course: 'Engineering', department: 'Engineering', profileImage: 'https://randomuser.me/api/portraits/men/5.jpg', membershipType: 'Standard', joiningDate: '2024-03-15', status: 'Active', borrowedBooks: 1, totalFines: 0 }
+                ];
+                localStorage.setItem('library_students', JSON.stringify(students));
+            }
+            
+            if (!localStorage.getItem('library_books')) {
+                const books = [
+                    { id: 'BK001', title: 'The Great Gatsby', author: 'F. Scott Fitzgerald', category: 'Fiction', isbn: '978-0-7432-7356-5', publicationYear: 1925, publisher: 'Scribner', pages: 180, language: 'English', description: 'A novel set in the Jazz Age exploring themes of decadence and idealism.', cover: 'https://covers.openlibrary.org/b/id/8226591-M.jpg', rating: 4.5, available: true, copies: 3, availableCopies: 2, location: 'Section A-1' },
+                    { id: 'BK002', title: 'JavaScript: The Good Parts', author: 'Douglas Crockford', category: 'Technology', isbn: '978-0-596-51774-8', publicationYear: 2008, publisher: 'O\'Reilly Media', pages: 176, language: 'English', description: 'A deep dive into the best features of JavaScript.', cover: 'https://covers.openlibrary.org/b/id/7211390-M.jpg', rating: 4.8, available: true, copies: 5, availableCopies: 4, location: 'Section B-2' },
+                    { id: 'BK003', title: 'Clean Code', author: 'Robert C. Martin', category: 'Technology', isbn: '978-0-13-235088-4', publicationYear: 2008, publisher: 'Prentice Hall', pages: 464, language: 'English', description: 'A handbook of agile software craftsmanship.', cover: 'https://covers.openlibrary.org/b/id/8226590-M.jpg', rating: 4.9, available: true, copies: 4, availableCopies: 3, location: 'Section B-3' },
+                    { id: 'BK004', title: 'To Kill a Mockingbird', author: 'Harper Lee', category: 'Fiction', isbn: '978-0-06-112008-4', publicationYear: 1960, publisher: 'HarperCollins', pages: 336, language: 'English', description: 'A classic novel of racial injustice in the American South.', cover: 'https://covers.openlibrary.org/b/id/8226592-M.jpg', rating: 4.8, available: true, copies: 3, availableCopies: 1, location: 'Section A-2' },
+                    { id: 'BK005', title: 'Sapiens: A Brief History of Humankind', author: 'Yuval Noah Harari', category: 'History', isbn: '978-0-06-231609-7', publicationYear: 2011, publisher: 'Harper', pages: 464, language: 'English', description: 'Exploring the history of our species from Stone Age to modern times.', cover: 'https://covers.openlibrary.org/b/id/8226593-M.jpg', rating: 4.7, available: true, copies: 2, availableCopies: 2, location: 'Section C-1' },
+                    { id: 'BK006', title: 'The Pragmatic Programmer', author: 'David Thomas', category: 'Technology', isbn: '978-0-201-61622-4', publicationYear: 1999, publisher: 'Addison-Wesley', pages: 352, language: 'English', description: 'From journeyman to master.', cover: 'https://covers.openlibrary.org/b/id/8226594-M.jpg', rating: 4.9, available: true, copies: 3, availableCopies: 3, location: 'Section B-1' }
+                ];
+                localStorage.setItem('library_books', JSON.stringify(books));
+            }
+            
+            if (!localStorage.getItem('library_borrowed')) {
+                const borrowed = [
+                    { id: 'BRW001', studentId: 'STU001', studentName: 'John Doe', bookId: 'BK001', bookTitle: 'The Great Gatsby', borrowDate: '2024-05-01T10:00:00Z', dueDate: '2024-05-15T10:00:00Z', status: 'Borrowed', fine: 0 },
+                    { id: 'BRW002', studentId: 'STU002', studentName: 'Jane Smith', bookId: 'BK002', bookTitle: 'JavaScript: The Good Parts', borrowDate: '2024-05-05T14:30:00Z', dueDate: '2024-05-19T14:30:00Z', status: 'Borrowed', fine: 0 },
+                    { id: 'BRW003', studentId: 'STU003', studentName: 'Robert Johnson', bookId: 'BK004', bookTitle: 'To Kill a Mockingbird', borrowDate: '2024-04-25T09:15:00Z', dueDate: '2024-05-09T09:15:00Z', status: 'Returned', fine: 2.00 }
+                ];
+                localStorage.setItem('library_borrowed', JSON.stringify(borrowed));
+            }
+        }
+        initSampleData();
+
+        // Load Statistics
+        function loadStatistics() {
+            const students = JSON.parse(localStorage.getItem('library_students') || '[]');
+            const books = JSON.parse(localStorage.getItem('library_books') || '[]');
+            const borrowed = JSON.parse(localStorage.getItem('library_borrowed') || '[]');
+            const activeBorrowed = borrowed.filter(b => b.status === 'Borrowed').length;
+            const activeStudents = students.filter(s => s.status === 'Active').length;
+            
+            // Update all stat displays
+            document.getElementById('heroStudents') && (document.getElementById('heroStudents').textContent = students.length);
+            document.getElementById('heroBooks') && (document.getElementById('heroBooks').textContent = books.length);
+            document.getElementById('heroBorrowed') && (document.getElementById('heroBorrowed').textContent = activeBorrowed);
+            
+            document.getElementById('statTotalStudents') && (document.getElementById('statTotalStudents').textContent = students.length);
+            document.getElementById('statTotalBooks') && (document.getElementById('statTotalBooks').textContent = books.length);
+            document.getElementById('statBorrowedBooks') && (document.getElementById('statBorrowedBooks').textContent = activeBorrowed);
+            document.getElementById('statActiveMembers') && (document.getElementById('statActiveMembers').textContent = activeStudents);
+        }
+
+        // Load Featured Books
+        function loadFeaturedBooks() {
+            const books = JSON.parse(localStorage.getItem('library_books') || '[]');
+            const featured = books.slice(0, 4);
+            const container = document.getElementById('featuredBooksGrid');
+            
+            if (container) {
+                container.innerHTML = featured.map(book => `
+                    <div class="col-md-6 col-lg-3">
+                        <div class="book-card-3d">
+                            <div class="book-card-inner">
+                                <div class="book-card-front">
+                                    <img src="${book.cover || 'https://via.placeholder.com/300x350'}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://via.placeholder.com/300x350'">
+                                </div>
+                                <div class="book-card-back">
+                                    <div class="text-center">
+                                        <h5 class="mb-2">${book.title}</h5>
+                                        <p class="mb-2">by ${book.author}</p>
+                                        <div class="mb-3">${generateStarRating(book.rating)}</div>
+                                        <span class="badge bg-light text-dark mb-3">${book.category}</span>
+                                        <div>
+                                            <a href="book-details.html?id=${book.id}" class="btn btn-sm btn-light">View Details</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Load Categories
+        function loadCategories() {
+            const categories = [
+                { name: 'Fiction', icon: 'fa-book-open', color: '#667eea', count: 45 },
+                { name: 'Technology', icon: 'fa-laptop-code', color: '#10b981', count: 32 },
+                { name: 'Science', icon: 'fa-flask', color: '#f59e0b', count: 28 },
+                { name: 'History', icon: 'fa-landmark', color: '#ef4444', count: 24 },
+                { name: 'Biography', icon: 'fa-user', color: '#8b5cf6', count: 19 },
+                { name: 'Business', icon: 'fa-chart-line', color: '#06b6d4', count: 22 }
+            ];
+            
+            const container = document.getElementById('categoriesGrid');
+            if (container) {
+                container.innerHTML = categories.map(cat => `
+                    <div class="col-md-4 col-lg-2">
+                        <a href="search-results.html?category=${cat.name}" class="text-decoration-none">
+                            <div class="stat-card-premium text-center p-3">
+                                <i class="fas ${cat.icon} fa-2x mb-2" style="color: ${cat.color}"></i>
+                                <h6 class="mb-1">${cat.name}</h6>
+                                <small class="text-muted">${cat.count} books</small>
+                            </div>
+                        </a>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Load Pricing Plans
+        function loadPricingPlans() {
+            const plans = [
+                { name: 'Basic', price: '$9.99', period: '/month', features: ['Up to 3 books', '7 days borrowing', 'Basic support', 'Physical library access'], color: '#10b981' },
+                { name: 'Standard', price: '$19.99', period: '/month', features: ['Up to 5 books', '14 days borrowing', 'Priority support', 'Digital library access', 'Renew online'], color: '#667eea', popular: true },
+                { name: 'Premium', price: '$29.99', period: '/month', features: ['Up to 10 books', '30 days borrowing', '24/7 support', 'Home delivery', 'No late fees', 'Exclusive events'], color: '#f59e0b' }
+            ];
+            
+            const container = document.getElementById('pricingGrid');
+            if (container) {
+                container.innerHTML = plans.map(plan => `
+                    <div class="col-md-4">
+                        <div class="pricing-card ${plan.popular ? 'popular' : ''} text-center">
+                            ${plan.popular ? '<div class="popular-badge">Most Popular</div>' : ''}
+                            <h3 class="h2 mb-2">${plan.name}</h3>
+                            <div class="mb-3">
+                                <span class="display-4 fw-bold">${plan.price}</span>
+                                <span class="text-muted">${plan.period}</span>
+                            </div>
+                            <ul class="list-unstyled text-start mt-4 mb-4">
+                                ${plan.features.map(f => `<li class="mb-2"><i class="fas fa-check text-success me-2"></i>${f}</li>`).join('')}
+                            </ul>
+                            <button class="btn-gradient-3d w-100" onclick="selectPlan('${plan.name}')">Choose Plan</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Load Testimonials with Swiper
+        function loadTestimonials() {
+            const testimonials = [
+                { name: 'John Smith', role: 'Computer Science Student', text: 'LibraryFlow has completely transformed how I manage my studies. The borrowing system is seamless and the dashboard provides great insights!', rating: 5, avatar: 'https://randomuser.me/api/portraits/men/11.jpg' },
+                { name: 'Sarah Johnson', role: 'Professor of Literature', text: 'An excellent platform for managing library resources. My students love how easy it is to find and borrow books.', rating: 5, avatar: 'https://randomuser.me/api/portraits/women/12.jpg' },
+                { name: 'Michael Chen', role: 'PhD Researcher', text: 'The search functionality is incredibly fast and accurate. The analytics dashboard gives me valuable insights into borrowing patterns.', rating: 5, avatar: 'https://randomuser.me/api/portraits/men/13.jpg' },
+                { name: 'Emily Davis', role: 'Librarian', text: 'Managing the library has never been easier. LibraryFlow saves us hours of administrative work every week.', rating: 5, avatar: 'https://randomuser.me/api/portraits/women/14.jpg' },
+                { name: 'David Wilson', role: 'High School Teacher', text: 'My students are more engaged with reading thanks to the easy-to-use interface and wide book collection.', rating: 4, avatar: 'https://randomuser.me/api/portraits/men/15.jpg' }
+            ];
+            
+            const container = document.getElementById('testimonialsContainer');
+            if (container) {
+                container.innerHTML = testimonials.map(t => `
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="${t.avatar}" class="testimonial-avatar me-3" onerror="this.src='https://via.placeholder.com/80'">
+                                <div>
+                                    <h5 class="mb-0">${t.name}</h5>
+                                    <small class="text-muted">${t.role}</small>
+                                </div>
+                            </div>
+                            <p class="mb-3">"${t.text}"</p>
+                            <div>${generateStarRating(t.rating)}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // Initialize Swiper
+            new Swiper('.testimonials-swiper', {
+                slidesPerView: 1,
+                spaceBetween: 30,
+                loop: true,
+                autoplay: { delay: 5000, disableOnInteraction: false },
+                pagination: { el: '.swiper-pagination', clickable: true },
+                navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+                breakpoints: {
+                    768: { slidesPerView: 2 },
+                    1024: { slidesPerView: 3 }
+                }
+            });
+        }
+
+        function generateStarRating(rating) {
+            const fullStars = Math.floor(rating);
+            let stars = '';
+            for (let i = 0; i < fullStars; i++) stars += '<i class="fas fa-star text-warning"></i>';
+            const emptyStars = 5 - fullStars;
+            for (let i = 0; i < emptyStars; i++) stars += '<i class="far fa-star text-warning"></i>';
+            return stars;
+        }
+
+        function selectPlan(planName) {
+            Utils.showToast(`You selected the ${planName} plan. Please login to continue.`, 'info');
+            setTimeout(() => {
+                window.location.href = 'register.html';
+            }, 2000);
+        }
+
+        // Search Functionality
+        const searchInput = document.getElementById('globalSearchInput');
+        const searchButton = document.getElementById('searchButton');
+        const liveResults = document.getElementById('liveSearchResults');
+
+        function performSearch() {
+            const query = searchInput.value.trim().toLowerCase();
+            if (query.length < 2) {
+                liveResults.innerHTML = '';
+                return;
+            }
+            
+            const students = JSON.parse(localStorage.getItem('library_students') || '[]');
+            const books = JSON.parse(localStorage.getItem('library_books') || '[]');
+            
+            const matchedStudents = students.filter(s => s.name.toLowerCase().includes(query) || s.id.toLowerCase().includes(query));
+            const matchedBooks = books.filter(b => b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query));
+            
+            if (matchedStudents.length === 0 && matchedBooks.length === 0) {
+                liveResults.innerHTML = '<div class="alert alert-info mt-2">No results found</div>';
+                return;
+            }
+            
+            let html = '<div class="search-results-dropdown card shadow-sm mt-2"><div class="card-body">';
+            
+            if (matchedBooks.length > 0) {
+                html += '<h6 class="mb-2"><i class="fas fa-book text-primary me-2"></i>Books</h6>';
+                matchedBooks.slice(0, 3).forEach(book => {
+                    html += `<a href="book-details.html?id=${book.id}" class="d-block p-2 text-decoration-none"><strong>${book.title}</strong><br><small class="text-muted">by ${book.author}</small></a>`;
+                });
+            }
+            
+            if (matchedStudents.length > 0) {
+                html += '<h6 class="mb-2 mt-3"><i class="fas fa-users text-success me-2"></i>Students</h6>';
+                matchedStudents.slice(0, 3).forEach(student => {
+                    html += `<a href="student-details.html?id=${student.id}" class="d-block p-2 text-decoration-none"><strong>${student.name}</strong><br><small class="text-muted">${student.id} | ${student.course}</small></a>`;
+                });
+            }
+            
+            html += `<hr><a href="search-results.html?q=${encodeURIComponent(query)}" class="btn btn-sm btn-primary w-100">View All Results</a>`;
+            html += '</div></div>';
+            liveResults.innerHTML = html;
+        }
+
+        searchInput?.addEventListener('input', Utils.debounce(performSearch, 300));
+        searchButton?.addEventListener('click', () => {
+            if (searchInput.value.trim()) {
+                window.location.href = `search-results.html?q=${encodeURIComponent(searchInput.value.trim())}`;
+            }
+        });
+
+        // Newsletter Subscription
+        const subscribeBtn = document.getElementById('subscribeBtn');
+        subscribeBtn?.addEventListener('click', () => {
+            const email = document.getElementById('newsletterEmail').value;
+            if (email && Utils.validateEmail(email)) {
+                Utils.showToast('Thank you for subscribing!', 'success');
+                document.getElementById('newsletterEmail').value = '';
+            } else {
+                Utils.showToast('Please enter a valid email address', 'error');
+            }
+        });
+
+        // Utility Functions
+        window.Utils = {
+            debounce: function(func, wait) {
+                let timeout;
+                return function executedFunction(...args) {
+                    const later = () => {
+                        clearTimeout(timeout);
+                        func(...args);
+                    };
+                    clearTimeout(timeout);
+                    timeout = setTimeout(later, wait);
+                };
+            },
+            validateEmail: function(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            },
+            showToast: function(message, type) {
+                let container = document.getElementById('toast-container');
+                if (!container) {
+                    container = document.createElement('div');
+                    container.id = 'toast-container';
+                    container.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:9999';
+                    document.body.appendChild(container);
+                }
+                const toast = document.createElement('div');
+                toast.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show`;
+                toast.innerHTML = `${message}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>`;
+                container.appendChild(toast);
+                setTimeout(() => toast.remove(), 3000);
+            }
+        };
+
+        // Initialize all components
+        loadStatistics();
+        loadFeaturedBooks();
+        loadCategories();
+        loadPricingPlans();
+        loadTestimonials();
+
+        // Animate counters on scroll
+        const observerOptions = { threshold: 0.5 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.stat-number');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.textContent);
+                        if (!isNaN(target) && target > 0) {
+                            let current = 0;
+                            const increment = target / 50;
+                            const timer = setInterval(() => {
+                                current += increment;
+                                if (current >= target) {
+                                    counter.textContent = target;
+                                    clearInterval(timer);
+                                } else {
+                                    counter.textContent = Math.floor(current);
+                                }
+                            }, 20);
+                        }
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card-premium').forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>

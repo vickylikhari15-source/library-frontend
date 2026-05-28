@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraryFlow | Book Categories</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <style>
+        .category-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 0;
+            color: white;
+        }
+        .category-card-large {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        body.dark .category-card-large {
+            background: #1e293b;
+            color: #e2e8f0;
+        }
+        .category-card-large:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.5rem;
+            color: #667eea;
+        }
+        .category-count {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .book-list-item {
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        .book-list-item:hover {
+            background: rgba(102,126,234,0.1);
+            border-left-color: #667eea;
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <!-- Hero Section -->
+    <section class="category-hero">
+        <div class="container text-center" data-aos="fade-up">
+            <h1 class="display-4 fw-bold">Book Categories</h1>
+            <p class="lead mt-3">Explore our extensive collection by category</p>
+        </div>
+    </section>
+
+    <div class="container py-5">
+        <!-- Categories Grid -->
+        <div class="row g-4 mb-5" id="categories-grid" data-aos="fade-up"></div>
+
+        <!-- Selected Category Books -->
+        <div id="category-books-section" style="display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h3" id="selected-category-name"></h2>
+                <button class="btn btn-outline-secondary" onclick="closeCategoryBooks()">
+                    <i class="fas fa-times me-2"></i>Close
+                </button>
+            </div>
+            <div class="row g-4" id="category-books-container"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/navbar.js"></script>
+    
+    <script>
+        // Categories data
+        const categories = [
+            { id: 1, name: 'Fiction', icon: 'fa-book-open', color: '#667eea', description: 'Imaginative stories and novels', count: 0 },
+            { id: 2, name: 'Non-Fiction', icon: 'fa-book', color: '#10b981', description: 'Factual and educational content', count: 0 },
+            { id: 3, name: 'Technology', icon: 'fa-laptop-code', color: '#f59e0b', description: 'Computing and programming', count: 0 },
+            { id: 4, name: 'Science', icon: 'fa-flask', color: '#ef4444', description: 'Scientific discoveries and theories', count: 0 },
+            { id: 5, name: 'History', icon: 'fa-landmark', color: '#8b5cf6', description: 'Historical events and figures', count: 0 },
+            { id: 6, name: 'Biography', icon: 'fa-user', color: '#06b6d4', description: 'Life stories of notable people', count: 0 },
+            { id: 7, name: 'Business', icon: 'fa-chart-line', color: '#ec489a', description: 'Entrepreneurship and management', count: 0 },
+            { id: 8, name: 'Philosophy', icon: 'fa-brain', color: '#14b8a6', description: 'Thought and wisdom', count: 0 },
+            { id: 9, name: 'Art', icon: 'fa-palette', color: '#f97316', description: 'Visual and performing arts', count: 0 },
+            { id: 10, name: 'Self-Help', icon: 'fa-heart', color: '#eab308', description: 'Personal development', count: 0 }
+        ];
+
+        // Load categories with book counts
+        function loadCategories() {
+            const books = dataManager.getBooks();
+            
+            // Update category counts
+            categories.forEach(category => {
+                category.count = books.filter(book => book.category === category.name).length;
+            });
+            
+            const container = document.getElementById('categories-grid');
+            container.innerHTML = categories.map(cat => `
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <div class="category-card-large" onclick="showCategoryBooks('${cat.name}')">
+                        <div class="category-icon" style="background: ${cat.color}20;">
+                            <i class="fas ${cat.icon}" style="color: ${cat.color}"></i>
+                        </div>
+                        <h3 class="h4 mb-2">${cat.name}</h3>
+                        <p class="text-muted">${cat.description}</p>
+                        <div class="category-count">${cat.count}</div>
+                        <small class="text-muted">Books available</small>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Show books in selected category
+        function showCategoryBooks(categoryName) {
+            const books = dataManager.getBooks();
+            const categoryBooks = books.filter(book => book.category === categoryName);
+            
+            document.getElementById('selected-category-name').textContent = `${categoryName} Books (${categoryBooks.length})`;
+            document.getElementById('categories-grid').style.display = 'none';
+            document.getElementById('category-books-section').style.display = 'block';
+            
+            const container = document.getElementById('category-books-container');
+            
+            if (categoryBooks.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="fas fa-book-open fa-4x text-muted mb-3"></i>
+                        <p class="text-muted">No books found in this category yet.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = categoryBooks.map(book => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="book-card">
+                        <img src="${book.cover}" class="card-img-top" style="height: 250px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/300x250'">
+                        <div class="book-info">
+                            <h5 class="book-title">${book.title}</h5>
+                            <p class="book-author">by ${book.author}</p>
+                            <div class="book-rating">${generateStarRating(book.rating)}</div>
+                            <div class="mt-2">
+                                <span class="badge ${book.available ? 'bg-success' : 'bg-danger'}">
+                                    ${book.available ? 'Available' : 'Borrowed'}
+                                </span>
+                            </div>
+                            <div class="book-actions mt-3">
+                                <a href="book-details.html?id=${book.id}" class="btn btn-sm btn-outline-primary">View Details</a>
+                                <button class="btn btn-sm btn-gradient" onclick="borrowBook('${book.id}')" ${!book.available ? 'disabled' : ''}>
+                                    Borrow
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Smooth scroll to section
+            document.getElementById('category-books-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeCategoryBooks() {
+            document.getElementById('categories-grid').style.display = 'flex';
+            document.getElementById('category-books-section').style.display = 'none';
+        }
+
+        function generateStarRating(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            let stars = '';
+            for (let i = 0; i < fullStars; i++) stars += '<i class="fas fa-star text-warning"></i>';
+            if (hasHalfStar) stars += '<i class="fas fa-star-half-alt text-warning"></i>';
+            const emptyStars = 5 - Math.ceil(rating);
+            for (let i = 0; i < emptyStars; i++) stars += '<i class="far fa-star text-warning"></i>';
+            return stars;
+        }
+
+        function borrowBook(bookId) {
+            const students = dataManager.getStudents();
+            if (students.length === 0) {
+                showToast('No students registered. Please add a student first.', 'error');
+                return;
+            }
+            const result = dataManager.borrowBook(students[0].id, bookId);
+            showToast(result.message, result.success ? 'success' : 'error');
+            if (result.success) {
+                setTimeout(() => location.reload(), 1000);
+            }
+        }
+
+        function showToast(message, type) {
+            const container = document.getElementById('toast-container') || (() => {
+                const div = document.createElement('div');
+                div.id = 'toast-container';
+                div.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:9999';
+                document.body.appendChild(div);
+                return div;
+            })();
+            
+            const toast = document.createElement('div');
+            toast.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show`;
+            toast.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCategories();
+            AOS.init();
+        });
+    </script>
+</body>
+</html>

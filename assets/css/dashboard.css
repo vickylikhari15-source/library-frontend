@@ -1,0 +1,249 @@
+/* Dashboard Specific Styles */
+
+/* Dashboard Stats Cards */
+.stat-card-dashboard {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+body.dark .stat-card-dashboard {
+    background: #1e293b;
+    color: #e2e8f0;
+}
+
+.stat-card-dashboard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: #667eea;
+}
+
+.stat-card-dashboard.bg-primary .stat-icon {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.stat-card-dashboard.bg-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.stat-card-dashboard.bg-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+}
+
+.stat-card-dashboard.bg-warning {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+}
+
+.stat-card-dashboard.bg-info {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+}
+
+.stat-card-dashboard.bg-primary .stat-icon,
+.stat-card-dashboard.bg-success .stat-icon,
+.stat-card-dashboard.bg-warning .stat-icon,
+.stat-card-dashboard.bg-info .stat-icon {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.stat-info h3 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.stat-info p {
+    margin: 5px 0 0;
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+/* Dashboard Sidebar */
+.dashboard-sidebar {
+    border-radius: 20px;
+    overflow: hidden;
+    position: sticky;
+    top: 90px;
+}
+
+.dashboard-sidebar .list-group-item {
+    border: none;
+    padding: 15px 20px;
+    transition: all 0.3s ease;
+    background: transparent;
+}
+
+.dashboard-sidebar .list-group-item:hover {
+    background: rgba(102, 126, 234, 0.1);
+    padding-left: 25px;
+}
+
+.dashboard-sidebar .list-group-item.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    color: white;
+}
+
+.dashboard-sidebar .list-group-item i {
+    width: 25px;
+}
+
+/* Activity Items */
+.activity-item {
+    transition: all 0.3s ease;
+}
+
+.activity-item:hover {
+    background: rgba(102, 126, 234, 0.05);
+    transform: translateX(5px);
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Popular Books List */
+.popular-book-item {
+    transition: all 0.3s ease;
+}
+
+.popular-book-item:hover {
+    background: rgba(102, 126, 234, 0.05);
+    transform: translateX(5px);
+}
+
+/* Chart Containers */
+canvas {
+    max-height: 300px;
+    width: 100% !important;
+}
+
+/* Recent Borrowing Table */
+#borrowing-history-body tr {
+    transition: all 0.3s ease;
+}
+
+#borrowing-history-body tr:hover {
+    background: rgba(102, 126, 234, 0.05);
+}
+
+/* Dashboard Responsive */
+@media (max-width: 991px) {
+    .dashboard-sidebar {
+        position: relative;
+        top: 0;
+        margin-bottom: 20px;
+    }
+    
+    .dashboard-sidebar .list-group {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .dashboard-sidebar .list-group-item {
+        flex: 1;
+        text-align: center;
+        min-width: 100px;
+    }
+    
+    .dashboard-sidebar .list-group-item i {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .stat-card-dashboard {
+        padding: 15px;
+    }
+    
+    .stat-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+    
+    .stat-info h3 {
+        font-size: 1.3rem;
+    }
+    
+    .dashboard-sidebar .list-group-item {
+        padding: 10px 12px;
+        font-size: 0.8rem;
+        min-width: 80px;
+    }
+}
+
+@media (max-width: 575px) {
+    .stat-card-dashboard {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .stat-icon {
+        margin-bottom: 10px;
+    }
+    
+    .dashboard-sidebar .list-group {
+        flex-direction: column;
+    }
+    
+    .dashboard-sidebar .list-group-item {
+        text-align: left;
+    }
+    
+    .dashboard-sidebar .list-group-item i {
+        display: inline-block;
+        margin-right: 10px;
+    }
+}
+
+/* Print Dashboard Styles */
+@media print {
+    .dashboard-sidebar,
+    .btn,
+    .navbar-custom,
+    .footer-section {
+        display: none !important;
+    }
+    
+    .stat-card-dashboard {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    
+    canvas {
+        max-height: 200px;
+    }
+}
